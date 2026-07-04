@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prof. Juliano de Souza — Cybersecurity Educator & Researcher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #f8fafc; color: #1e293b; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        .gradient-title {
+            background: linear-gradient(135deg, #0f4c3a 0%, #1e3a5f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+            transition: all 300ms ease;
+        }
+        .card:hover {
+            border-color: #bbf7d0;
+            box-shadow: 0 10px 25px -5px rgba(22,101,52,0.1), 0 4px 6px rgba(0,0,0,0.04);
+        }
+        .card-flat {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: blur(10px);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+        .delay-500 { transition-delay: 500ms; }
+        .hero-bg {
+            background: linear-gradient(170deg, #f0fdf4 0%, #eff6ff 40%, #f8fafc 100%);
+        }
+        .hero-glow {
+            background: radial-gradient(ellipse at 30% 40%, rgba(22,101,52,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 30%, rgba(30,58,95,0.06) 0%, transparent 50%);
+        }
+        .tag {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            border: 1px solid rgba(22,101,52,0.2);
+            background: rgba(22,101,52,0.06);
+            color: #166534;
+        }
+        .tag-neutral {
+            border-color: #e2e8f0;
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        .tag-blue {
+            border-color: rgba(30,58,95,0.2);
+            background: rgba(30,58,95,0.06);
+            color: #1e3a5f;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid #22c55e;
+            animation: pulse-ring 2.5s ease-out infinite;
+        }
+        .stat-number { font-variant-numeric: tabular-nums; }
+        .nav-link { color: #475569; transition: color 150ms ease; }
+        .nav-link:hover { color: #166534; }
+        .btn-primary {
+            background: #166534;
+            color: #ffffff;
+            box-shadow: 0 4px 14px -2px rgba(22,101,52,0.3);
+            transition: all 300ms ease;
+        }
+        .btn-primary:hover {
+            background: #15803d;
+            box-shadow: 0 6px 20px -2px rgba(22,101,52,0.4);
+        }
+        .btn-secondary {
+            background: #ffffff;
+            color: #1e3a5f;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            transition: all 300ms ease;
+        }
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .timeline-line {
+            width: 2px;
+            background: linear-gradient(to bottom, #22c55e, #e2e8f0);
+        }
+        .timeline-dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34,197,94,0.15);
+            flex-shrink: 0;
+        }
+        .section-alt { background: #f1f5f9; }
+        .nav-bar {
+            background: rgba(248,250,252,0.85);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .divider {
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .file-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 300ms ease;
+        }
+        .file-card:hover {
+            border-color: #bbf7d0;
+            box-shadow: 0 10px 25px -5px rgba(22,101,52,0.1);
+            transform: translateY(-2px);
+        }
+        .profile-img-wrapper {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #22c55e;
+            box-shadow: 0 0 40px -10px rgba(34,197,94,0.25);
+        }
+        .profile-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+        .book-img-wrapper {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.2);
+        }
+        .mvhs-logo {
+            height: 80px;
+            width: 80px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+        }
+        input, textarea, select {
+            background: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+            color: #1e293b !important;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #22c55e !important;
+            box-shadow: 0 0 0 3px rgba(34,197,94,0.1) !important;
+        }
+        input::placeholder, textarea::placeholder { color: #94a3b8 !important; }
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 8px;
+            background: rgba(217,119,6,0.08);
+            border: 1px solid rgba(217,119,6,0.2);
+            color: #d97706;
+            text-decoration: none;
+            transition: all 200ms ease;
+        }
+        .download-btn:hover {
+            background: rgba(217,119,6,0.18);
+            border-color: rgba(217,119,6,0.4);
+            box-shadow: 0 4px 12px -2px rgba(217,119,6,0.2);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center px-6 nav-bar" style="backdrop-filter: blur(12px);">
+        <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: linear-gradient(to top right, #166534, #22c55e);">
+                    <span class="iconify text-white text-sm" data-icon="mdi:shield-lock"></span>
+                </div>
+                <span class="font-semibold text-sm tracking-tight" style="color: #1e293b;">J. de Souza</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="nav-link text-sm">About</a>
+                <a href="#teaching" class="nav-link text-sm">Teaching</a>
+                <a href="#certifications" class="nav-link text-sm">Certifications</a>
+                <a href="#work-files" class="nav-link text-sm">Work Files</a>
+                <a href="#experience" class="nav-link text-sm">Experience</a>
+                <a href="#education" class="nav-link text-sm">Education</a>
+                <a href="#contact" class="btn-primary text-xs font-semibold px-5 py-2.5 rounded-lg">Contact Me</a>
+            </div>
+            <button id="mobile-toggle" class="md:hidden" style="color: #1e293b;">
+                <span class="iconify text-2xl" data-icon="mdi:menu"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-40 hidden" style="background: rgba(248,250,252,0.97); backdrop-filter: blur(12px);">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#about" class="text-lg font-medium mobile-link" style="color: #1e293b;">About</a>
+            <a href="#teaching" class="text-lg font-medium mobile-link" style="color: #1e293b;">Teaching</a>
+            <a href="#certifications" class="text-lg font-medium mobile-link" style="color: #1e293b;">Certifications</a>
+            <a href="#work-files" class="text-lg font-medium mobile-link" style="color: #1e293b;">Work Files</a>
+            <a href="#experience" class="text-lg font-medium mobile-link" style="color: #1e293b;">Experience</a>
+            <a href="#education" class="text-lg font-medium mobile-link" style="color: #1e293b;">Education</a>
+            <a href="#contact" class="btn-primary text-sm font-semibold px-8 py-3 rounded-lg mobile-link">Contact Me</a>
+        </div>
+    </div>
+
+    <section class="relative min-h-screen flex flex-col items-center justify-center pt-32 pb-20 md:pt-48 md:pb-32 px-6 overflow-hidden hero-bg">
+        <div class="absolute inset-0 hero-glow"></div>
+        <div class="absolute inset-0 opacity-[0.015]" style="background-image: linear-gradient(rgba(22,101,52,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(22,101,52,0.5) 1px, transparent 1px); background-size: 50px 50px;"></div>
+        <div class="relative z-10 max-w-5xl mx-auto text-center">
+            <div class="reveal inline-flex items-center gap-2 mb-8">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-green-600"></span>
+                </span>
+                <span class="tag">College of Westchester — Cybersecurity Division</span>
+            </div>
+            <div class="reveal delay-100 flex justify-center mb-8">
+                <div class="relative pulse-ring profile-img-wrapper">
+                    <img src="profile-photo.jpg" alt="Prof. Juliano de Souza">
+                </div>
+            </div>
+            <h1 class="reveal delay-200 gradient-title text-5xl md:text-7xl font-semibold tracking-tight leading-[1.1] mb-6">Juliano Alves<br>de Souza</h1>
+            <p class="reveal delay-300 text-xl md:text-2xl font-light leading-relaxed max-w-2xl mx-auto mb-3" style="color: #334155;">Adjunct Instructor of Cybersecurity — Digital Forensics</p>
+            <p class="reveal delay-300 text-sm font-light max-w-xl mx-auto mb-8" style="color: #94a3b8;">PhD Candidate (Cybersecurity) · MS Cybersecurity — SNHU (3.94 GPA) · Trilingual Educator</p>
+            <div class="reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-6 mb-10">
+                <img src="mvhs-logo.png" alt="Mount Vernon City School District" class="mvhs-logo">
+                <div class="text-left">
+                    <p class="text-sm font-medium" style="color: #1e3a5f;">Mount Vernon City School District</p>
+                    <p class="text-xs" style="color: #94a3b8;">CTE Technology Teacher · Grades 7-12 · Since 1894</p>
+                </div>
+            </div>
+            <div class="reveal delay-400 flex flex-wrap justify-center gap-2.5 mb-8">
+                <span class="tag">Digital Forensics</span>
+                <span class="tag">Ethical Hacking</span>
+                <span class="tag">Network Defense</span>
+                <span class="tag">AI-Driven Security</span>
+                <span class="tag">Curriculum Development</span>
+                <span class="tag">Hands-on Labs</span>
+            </div>
+            <div class="reveal delay-400 flex justify-center gap-5 mb-12 text-sm" style="color: #94a3b8;">
+                <span class="flex items-center gap-1.5">🇺🇸 <span class="text-xs">English</span></span>
+                <span class="flex items-center gap-1.5">🇧🇷 <span class="text-xs">Portuguese</span></span>
+                <span class="flex items-center gap-1.5">🇪🇸 <span class="text-xs">Spanish</span></span>
+            </div>
+            <div class="reveal delay-500 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#teaching" class="btn-primary text-xs font-semibold px-8 py-3.5 rounded-lg flex items-center gap-2">
+                    <span class="iconify" data-icon="mdi:school-outline"></span>View My Courses
+                </a>
+                <a href="#contact" class="btn-secondary text-xs font-semibold px-8 py-3.5 rounded-lg flex items-center gap-2">
+                    <span class="iconify" data-icon="mdi:email-outline"></span>Get in Touch
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style="color: #94a3b8;">
+            <span class="text-xs tracking-wider uppercase">Scroll</span>
+            <span class="iconify animate-bounce" data-icon="mdi:chevron-down"></span>
+        </div>
+    </section>
+
+    <section class="relative px-6 py-12 bg-white divider">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="reveal">
+                <div class="stat-number text-3xl md:text-4xl font-semibold" style="color: #166534;" data-target="8">0</div>
+                <div class="text-sm mt-1" style="color: #94a3b8;">Professional Certifications</div>
+            </div>
+            <div class="reveal delay-100">
+                <div class="stat-number text-3xl md:text-4xl font-semibold" style="color: #166534;" data-target="500" data-suffix="+">0</div>
+                <div class="text-sm mt-1" style="color: #94a3b8;">Students Taught</div>
+            </div>
+            <div class="reveal delay-200">
+                <div class="stat-number text-3xl md:text-4xl font-semibold" style="color: #166534;" data-target="5" data-suffix="+">0</div>
+                <div class="text-sm mt-1" style="color: #94a3b8;">Years in Education</div>
+            </div>
+            <div class="reveal delay-300">
+                <div class="stat-number text-3xl md:text-4xl font-semibold" style="color: #166534;" data-target="3">0</div>
+                <div class="text-sm mt-1" style="color: #94a3b8;">Languages Spoken</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="rounded-2xl overflow-hidden" style="box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);">
+                        <img src="https://picsum.photos/seed/forensics-light-lab/800/600.jpg" alt="Digital Forensics Lab" class="w-full h-auto object-cover aspect-[4/3]">
+                    </div>
+                </div>
+                <div>
+                    <div class="reveal"><span class="tag mb-4 inline-block">About Me</span></div>
+                    <h2 class="reveal delay-100 gradient-title text-3xl md:text-4xl font-semibold tracking-tight mb-6">Empowering the next generation of cybersecurity professionals</h2>
+                    <div class="reveal delay-200 space-y-4 text-sm leading-relaxed" style="color: #64748b;">
+                        <p>I am a highly insightful and detail-oriented cybersecurity educator with a robust background in IT support, system security, and hands-on cybersecurity instruction. I will be joining the <strong style="color: #1e293b;">College of Westchester in July 2026 as Adjunct Instructor of Cybersecurity</strong>, teaching Digital Forensics — empowering students through immersive lab experiences, certification preparation, and forward-thinking curriculum that integrates AI-driven security solutions.</p>
+                        <p>My academic journey includes an <strong style="color: #1e293b;">MS in Cybersecurity from Southern New Hampshire University (GPA 3.94, President's List)</strong> and a <strong style="color: #1e293b;">BS in Cybersecurity (Summa Cum Laude, GPA 3.87)</strong>. I am currently pursuing my <strong style="color: #1e293b;">PhD in Cybersecurity at National University</strong>, deepening my research at the intersection of artificial intelligence and cybersecurity.</p>
+                        <p>As a multilingual professional fluent in <strong style="color: #334155;">English, Portuguese, and Spanish</strong>, I bring a global perspective to the classroom. I'm the author of <em style="color: #166534;">"Cyber AI+"</em>, a book exploring the transformative potential of AI in cybersecurity, now available as a Special Edition at Barnes & Noble.</p>
+                    </div>
+                    <div class="reveal delay-300 grid grid-cols-2 gap-4 mt-8">
+                        <div class="card-flat rounded-xl p-4">
+                            <div class="text-xs mb-1" style="color: #94a3b8;">Next Role</div>
+                            <div class="text-sm font-semibold" style="color: #1e293b;">Adjunct Instructor</div>
+                            <div class="text-xs mt-0.5" style="color: #166534;">College of Westchester · Jul 2026</div>
+                        </div>
+                        <div class="card-flat rounded-xl p-4">
+                            <div class="text-xs mb-1" style="color: #94a3b8;">Teaching Focus</div>
+                            <div class="text-sm font-semibold" style="color: #1e293b;">Digital Forensics</div>
+                            <div class="text-xs mt-0.5" style="color: #166534;">Hands-on Labs</div>
+                        </div>
+                        <div class="card-flat rounded-xl p-4">
+                            <div class="text-xs mb-1" style="color: #94a3b8;">Location</div>
+                            <div class="text-sm font-semibold" style="color: #1e293b;">Eastchester, NY</div>
+                        </div>
+                        <div class="card-flat rounded-xl p-4">
+                            <div class="text-xs mb-1" style="color: #94a3b8;">NY Certification</div>
+                            <div class="text-sm font-semibold" style="color: #1e293b;">Technology 7-12</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 section-alt">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="reveal tag mb-4 inline-block">Areas of Expertise</span>
+                <h2 class="reveal delay-100 gradient-title text-3xl md:text-4xl font-semibold tracking-tight mb-4">Core Competencies</h2>
+                <p class="reveal delay-200 text-sm font-light max-w-xl mx-auto" style="color: #94a3b8;">A comprehensive skill set spanning technical cybersecurity, education, and strategic leadership.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="reveal card rounded-2xl p-6 text-center"><span class="iconify text-3xl mb-3 inline-block" style="color: #166534;" data-icon="mdi:lan"></span><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Network & Security</h4><p class="text-xs" style="color: #94a3b8;">LAN/WAN, VPN, TCP/IP, Firewall</p></div>
+                <div class="reveal delay-100 card rounded-2xl p-6 text-center"><span class="iconify text-3xl mb-3 inline-block" style="color: #1e3a5f;" data-icon="mdi:search-web"></span><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Digital Forensics</h4><p class="text-xs" style="color: #94a3b8;">Evidence collection, analysis, reporting</p></div>
+                <div class="reveal delay-200 card rounded-2xl p-6 text-center"><span class="iconify text-3xl mb-3 inline-block" style="color: #7c3aed;" data-icon="mdi:brain"></span><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">AI-Driven Security</h4><p class="text-xs" style="color: #94a3b8;">CompTIA AI Essentials, Databricks</p></div>
+                <div class="reveal delay-300 card rounded-2xl p-6 text-center"><span class="iconify text-3xl mb-3 inline-block" style="color: #dc2626;" data-icon="mdi:bug-outline"></span><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Ethical Hacking</h4><p class="text-xs" style="color: #94a3b8;">EC-Council EHE, pen testing</p></div>
+                <div class="reveal delay-100 card rounded-2xl p-6 text-center"><span class="iconify text-3xl mb-3 inline-block" style="color: #d97706;" data-icon="mdi:shield-alert-outline"></span><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Network Defense</h4><p class="text-xs" style="color: #94a3b8;">EC-Council NDE, IDS/IPS</p></div>
+                <div class="reveal delay-200 card rounded-2xl p-6 text-center"><span class="iconify text-3xl mb-3 inline-block" style="color: #0d9488;" data-icon="mdi:file-document-check-outline"></span><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Regulatory Compliance</h4><p class="text-xs" style="color: #94a3b8;">Policy, audit, HUD compliance</p></div>
+                <div class="reveal delay-300 card rounded-2xl p-6 text-center"><span class="iconify text-3xl mb-3 inline-block" style="color: #db2777;" data-icon="mdi:school-outline"></span><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Curriculum Design</h4><p class="text-xs" style="color: #94a3b8;">Course design, labs, assessment</p></div>
+                <div class="reveal delay-400 card rounded-2xl p-6 text-center"><span class="iconify text-3xl mb-3 inline-block" style="color: #ea580c;" data-icon="mdi:database-alert-outline"></span><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Risk & Disaster Recovery</h4><p class="text-xs" style="color: #94a3b8;">Risk assessment, DR planning</p></div>
+            </div>
+            <div class="reveal mt-16 card-flat rounded-2xl p-8">
+                <h3 class="font-semibold text-lg mb-6 flex items-center gap-2" style="color: #1e293b;"><span class="iconify" style="color: #166534;" data-icon="mdi:code-braces"></span>Technical Proficiencies</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div><h4 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: #94a3b8;">Platforms & OS</h4><div class="flex flex-wrap gap-2"><span class="tag-neutral tag">Windows Server</span><span class="tag-neutral tag">Linux</span><span class="tag-neutral tag">Mac OS</span><span class="tag-neutral tag">Hyper-V</span><span class="tag-neutral tag">ProxMox</span><span class="tag-neutral tag">Office 365</span><span class="tag-neutral tag">ServiceNow</span></div></div>
+                    <div><h4 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: #94a3b8;">Languages</h4><div class="flex flex-wrap gap-2"><span class="tag-neutral tag">Python</span><span class="tag-neutral tag">JavaScript</span><span class="tag-neutral tag">Java</span><span class="tag-neutral tag">C#</span><span class="tag-neutral tag">PHP</span><span class="tag-neutral tag">HTML/CSS</span><span class="tag-neutral tag">Shell Script</span></div></div>
+                    <div><h4 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: #94a3b8;">Security Tools</h4><div class="flex flex-wrap gap-2"><span class="tag-neutral tag">Wireshark</span><span class="tag-neutral tag">OpenVAS</span><span class="tag-neutral tag">Maltego</span><span class="tag-neutral tag">Tableau</span><span class="tag-neutral tag">Packet Tracer</span><span class="tag-neutral tag">Active Directory</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="teaching" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="reveal tag mb-4 inline-block">Teaching</span>
+                <h2 class="reveal delay-100 gradient-title text-3xl md:text-4xl font-semibold tracking-tight mb-4">Courses & Instruction</h2>
+                <p class="reveal delay-200 text-sm font-light max-w-xl mx-auto" style="color: #94a3b8;">Student-centered instruction combining rigorous theory with hands-on practical experience and certification preparation.</p>
+            </div>
+            <div class="space-y-6">
+                <div class="reveal card rounded-2xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 px-4 py-2 text-xs font-semibold rounded-bl-xl" style="background: linear-gradient(135deg, #166534, #22c55e); color: white;">STARTING JULY 2026</div>
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-xl flex items-center justify-center" style="background: rgba(22,101,52,0.08); border: 1px solid rgba(22,101,52,0.15);"><span class="iconify text-3xl" style="color: #166534;" data-icon="mdi:magnify-scan"></span></div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-1 flex-wrap"><h3 class="text-lg font-semibold" style="color: #1e293b;">Digital Forensics</h3><span class="text-xs px-2.5 py-1 rounded-full font-medium" style="font-size: 11px; background: rgba(22,101,52,0.08); border: 1px solid rgba(22,101,52,0.15); color: #166534;">July 2026 – Forward</span></div>
+                            <p class="text-sm font-medium mb-3" style="color: #166534;">College of Westchester — Adjunct Instructor</p>
+                            <p class="text-sm leading-relaxed mb-4" style="color: #64748b;">Comprehensive digital forensics course covering evidence collection, chain of custody, disk and memory forensics, network forensics, and forensic reporting. Students engage in hands-on lab exercises using industry-standard tools, preparing them for EC-Council Digital Forensics Examiner (DFE) certification and real-world incident response scenarios.</p>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="tag">Evidence Collection</span><span class="tag">Chain of Custody</span><span class="tag">Disk Forensics</span><span class="tag">Memory Analysis</span><span class="tag">Network Forensics</span><span class="tag">DFE Prep</span></div>
+                            <div class="flex items-center gap-4 text-xs" style="color: #94a3b8;"><span class="flex items-center gap-1"><span class="iconify" data-icon="mdi:flask-outline"></span> Hands-on Labs</span><span class="flex items-center gap-1"><span class="iconify" data-icon="mdi:certificate-outline"></span> Certification Aligned</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal delay-100 card rounded-2xl p-8 flex flex-col md:flex-row md:items-start gap-6">
+                    <div class="flex-shrink-0 w-16 h-16 rounded-xl flex items-center justify-center" style="background: rgba(30,58,95,0.06); border: 1px solid rgba(30,58,95,0.12);"><span class="iconify text-3xl" style="color: #1e3a5f;" data-icon="mdi:account-group-outline"></span></div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-1 flex-wrap"><h3 class="text-lg font-semibold" style="color: #1e293b;">CTE Technology Teacher — IT, Networking & Cybersecurity</h3><span class="text-xs px-2.5 py-1 rounded-full font-medium" style="font-size: 11px; background: rgba(30,58,95,0.06); border: 1px solid rgba(30,58,95,0.12); color: #1e3a5f;">Aug 2025 – Present</span></div>
+                        <p class="text-sm font-medium mb-3" style="color: #1e3a5f;">Mount Vernon High School — Grades 7-12</p>
+                        <p class="text-sm leading-relaxed mb-4" style="color: #64748b;">Delivering a comprehensive technology curriculum through the Cisco Networking Academy program, guiding students in foundational IT concepts, network architecture, and cybersecurity principles. As a certified Cisco Packet Tracer instructor, I design and facilitate immersive simulation-based labs where students build, configure, and troubleshoot network topologies — from basic LAN setups to advanced routing and switching scenarios. This hands-on approach bridges theoretical knowledge with practical, industry-relevant skills, preparing students for CompTIA and Cisco certifications while fostering critical thinking through project-based learning.</p>
+                        <div class="flex flex-wrap gap-2"><span class="tag-blue tag">Cisco Networking Academy</span><span class="tag-blue tag">Packet Tracer Labs</span><span class="tag-blue tag">Network Design</span><span class="tag-blue tag">STEM Education</span><span class="tag-blue tag">Project-Based Learning</span><span class="tag-blue tag">Grades 7-12</span></div>
+                    </div>
+                </div>
+                <div class="reveal delay-200 card rounded-2xl p-8 flex flex-col md:flex-row md:items-start gap-6">
+                    <div class="flex-shrink-0 w-16 h-16 rounded-xl flex items-center justify-center" style="background: rgba(124,58,237,0.06); border: 1px solid rgba(124,58,237,0.12);"><span class="iconify text-3xl" style="color: #7c3aed;" data-icon="mdi:laptop"></span></div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-1 flex-wrap"><h3 class="text-lg font-semibold" style="color: #1e293b;">CompTIA Tech+ & IT Fundamentals</h3><span class="tag-neutral tag" style="font-size: 11px;">2020 – 2025</span></div>
+                        <p class="text-sm font-medium mb-3" style="color: #7c3aed;">Westchester Community College — Adjunct Professor & Senior TA</p>
+                        <p class="text-sm leading-relaxed mb-4" style="color: #64748b;">Delivered hands-on instruction for non-credit IT and cybersecurity courses through the Jobstar program, utilizing CompTIA and TestOut platforms for certification preparation. Managed student onboarding through Active Directory and provided first-line technical support. Served as lab technician and proctor for EC-Council and National Healthcare Administration certification exams.</p>
+                        <div class="flex flex-wrap gap-2"><span class="tag-neutral tag">CompTIA Tech+</span><span class="tag-neutral tag">TestOut</span><span class="tag-neutral tag">Active Directory</span><span class="tag-neutral tag">Exam Proctoring</span><span class="tag-neutral tag">AI Workshops</span></div>
+                    </div>
+                </div>
+                <div class="reveal delay-300 card rounded-2xl p-8 flex flex-col md:flex-row md:items-start gap-6">
+                    <div class="flex-shrink-0 w-16 h-16 rounded-xl flex items-center justify-center" style="background: rgba(217,119,6,0.06); border: 1px solid rgba(217,119,6,0.12);"><span class="iconify text-3xl" style="color: #d97706;" data-icon="mdi:robot-outline"></span></div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-1 flex-wrap"><h3 class="text-lg font-semibold" style="color: #1e293b;">AI Fundamentals Workshops</h3><span class="text-xs px-2.5 py-1 rounded-full font-medium" style="font-size: 11px; background: rgba(217,119,6,0.06); border: 1px solid rgba(217,119,6,0.12); color: #d97706;">6+ Hours</span></div>
+                        <p class="text-sm font-medium mb-3" style="color: #d97706;">Westchester Community College — Workforce Development</p>
+                        <p class="text-sm leading-relaxed" style="color: #64748b;">Led intensive two-day AI Fundamentals workshops introducing foundational concepts in artificial intelligence to support digital literacy and workforce development. Covered AI applications in cybersecurity, ethical considerations, and hands-on exploration of AI tools. <a href="#work-files" class="underline" style="color: #166534;">View workshop materials →</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work-files" class="py-24 px-6 section-alt">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="reveal tag mb-4 inline-block">Work Files</span>
+                <h2 class="reveal delay-100 gradient-title text-3xl md:text-4xl font-semibold tracking-tight mb-4">Presentations & Publications</h2>
+                <p class="reveal delay-200 text-sm font-light max-w-xl mx-auto" style="color: #94a3b8;">Selected instructional materials and published work.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="reveal file-card">
+                    <div class="p-6 flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #d97706, #f59e0b);"><span class="iconify text-2xl text-white" data-icon="mdi:file-powerpoint-box"></span></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-semibold text-sm mb-1" style="color: #1e293b;">AI Fundamentals</h4>
+                            <p class="text-xs mb-3" style="color: #94a3b8;">Introduction to Artificial Intelligence — Project Transition Workshop</p>
+                            <div class="flex flex-wrap gap-1.5 mb-3"><span class="tag" style="font-size: 9px; padding: 2px 8px;">AI Basics</span><span class="tag" style="font-size: 9px; padding: 2px 8px;">Machine Learning</span><span class="tag" style="font-size: 9px; padding: 2px 8px;">Ethics</span></div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-4">
+                        <div class="grid grid-cols-4 gap-2">
+                            <div class="rounded-lg p-3 text-center" style="background: #fef3c7; border: 1px solid #fde68a;"><span class="iconify text-lg" style="color: #d97706;" data-icon="mdi:robot-outline"></span><p class="text-[8px] mt-1 font-medium" style="color: #92400e;">What is AI?</p></div>
+                            <div class="rounded-lg p-3 text-center" style="background: #dbeafe; border: 1px solid #bfdbfe;"><span class="iconify text-lg" style="color: #2563eb;" data-icon="mdi:chart-line"></span><p class="text-[8px] mt-1 font-medium" style="color: #1e40af;">ML Types</p></div>
+                            <div class="rounded-lg p-3 text-center" style="background: #dcfce7; border: 1px solid #bbf7d0;"><span class="iconify text-lg" style="color: #16a34a;" data-icon="mdi:brain"></span><p class="text-[8px] mt-1 font-medium" style="color: #166534;">Gen AI</p></div>
+                            <div class="rounded-lg p-3 text-center" style="background: #fce7f3; border: 1px solid #fbcfe8;"><span class="iconify text-lg" style="color: #db2777;" data-icon="mdi:scale-balance"></span><p class="text-[8px] mt-1 font-medium" style="color: #9d174d;">Ethics</p></div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-4">
+                        <div class="rounded-xl p-4" style="background: #f8fafc; border: 1px solid #f1f5f9;">
+                            <p class="text-xs leading-relaxed" style="color: #64748b;"><strong style="color: #475569;">Topics covered:</strong> Definition of AI, AI vs. Augmented Intelligence, Three Levels of AI (Narrow, Broad, General), Machine Learning types (Supervised, Unsupervised, Reinforcement), Generative AI, AI's predictive abilities, History of AI, Impact on Industries, and Ethical Considerations. Includes a 5-question assessment.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 flex items-center justify-between">
+                        <span class="text-xs" style="color: #94a3b8;">PPTX · Professor Souza</span>
+                        <a href="AI-Fundamentals.pptx" download class="download-btn">
+                            <span class="iconify" data-icon="mdi:download"></span>
+                            Download PPT
+                        </a>
+                    </div>
+                </div>
+                <div class="reveal delay-100 file-card">
+                    <div class="p-6 flex flex-col items-center">
+                        <div class="book-img-wrapper w-full mb-4">
+                            <img src="cyber-ai-book-banner.jpg" alt="Cyber AI+ Special Edition Banner" class="w-full h-auto object-cover">
+                        </div>
+                        <div class="w-full">
+                            <h4 class="font-semibold text-sm mb-1 text-center" style="color: #1e293b;">Cyber AI+ — Special Edition</h4>
+                            <p class="text-xs mb-3 text-center" style="color: #94a3b8;">By Professor Juliano de Souza</p>
+                            <div class="flex flex-wrap justify-center gap-1.5 mb-3"><span class="tag" style="font-size: 9px; padding: 2px 8px;">AI-Driven Security</span><span class="tag" style="font-size: 9px; padding: 2px 8px;">Threat Detection</span><span class="tag" style="font-size: 9px; padding: 2px 8px;">Digital Forensics</span></div>
+                            <div class="rounded-xl p-4 mb-4" style="background: #f0fdf4; border: 1px solid #bbf7d0;"><p class="text-xs leading-relaxed text-center" style="color: #166534;"><span class="iconify inline-block mr-1" data-icon="mdi:check-circle"></span>Available now at Barnes & Noble — Special Edition</p></div>
+                            <div class="flex items-center justify-center gap-3">
+                                <a href="#" class="btn-primary text-xs font-semibold px-5 py-2.5 rounded-lg flex items-center gap-1.5"><span class="iconify" data-icon="mdi:cart-outline"></span>Shop at B&N</a>
+                                <span class="text-xs" style="color: #94a3b8;">Published 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="reveal tag mb-4 inline-block">Credentials</span>
+                <h2 class="reveal delay-100 gradient-title text-3xl md:text-4xl font-semibold tracking-tight mb-4">Professional Certifications</h2>
+                <p class="reveal delay-200 text-sm font-light max-w-xl mx-auto" style="color: #94a3b8;">Industry-recognized credentials validating expertise across cybersecurity domains.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="reveal card rounded-2xl p-6 text-center"><div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background: rgba(22,101,52,0.08); border: 1px solid rgba(22,101,52,0.12);"><span class="iconify text-2xl" style="color: #166534;" data-icon="mdi:certificate-outline"></span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">CompTIA Tech+</h4><p class="text-xs" style="color: #94a3b8;">IT Fundamentals</p><div class="mt-3 text-[10px] px-2 py-0.5 rounded-full inline-block font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">Earned</div></div>
+                <div class="reveal delay-100 card rounded-2xl p-6 text-center"><div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background: rgba(124,58,237,0.06); border: 1px solid rgba(124,58,237,0.12);"><span class="iconify text-2xl" style="color: #7c3aed;" data-icon="mdi:shield-check"></span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">EC-Council CSS</h4><p class="text-xs" style="color: #94a3b8;">Security Specialist</p><div class="mt-3 text-[10px] px-2 py-0.5 rounded-full inline-block font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">Earned</div></div>
+                <div class="reveal delay-200 card rounded-2xl p-6 text-center"><div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background: rgba(220,38,38,0.06); border: 1px solid rgba(220,38,38,0.12);"><span class="iconify text-2xl" style="color: #dc2626;" data-icon="mdi:bug-check-outline"></span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">EC-Council EHE</h4><p class="text-xs" style="color: #94a3b8;">Ethical Hacking</p><div class="mt-3 text-[10px] px-2 py-0.5 rounded-full inline-block font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">Earned</div></div>
+                <div class="reveal delay-300 card rounded-2xl p-6 text-center"><div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background: rgba(30,58,95,0.06); border: 1px solid rgba(30,58,95,0.12);"><span class="iconify text-2xl" style="color: #1e3a5f;" data-icon="mdi:magnify-scan"></span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">EC-Council DFE</h4><p class="text-xs" style="color: #94a3b8;">Digital Forensics</p><div class="mt-3 text-[10px] px-2 py-0.5 rounded-full inline-block font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">Earned</div></div>
+                <div class="reveal delay-100 card rounded-2xl p-6 text-center"><div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background: rgba(13,148,136,0.06); border: 1px solid rgba(13,148,136,0.12);"><span class="iconify text-2xl" style="color: #0d9488;" data-icon="mdi:shield-network-outline"></span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">EC-Council NDE</h4><p class="text-xs" style="color: #94a3b8;">Network Defense</p><div class="mt-3 text-[10px] px-2 py-0.5 rounded-full inline-block font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">Earned</div></div>
+                <div class="reveal delay-200 card rounded-2xl p-6 text-center"><div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background: rgba(217,119,6,0.06); border: 1px solid rgba(217,119,6,0.12);"><span class="iconify text-2xl" style="color: #d97706;" data-icon="mdi:brain"></span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">CompTIA AI Essentials</h4><p class="text-xs" style="color: #94a3b8;">Artificial Intelligence</p><div class="mt-3 text-[10px] px-2 py-0.5 rounded-full inline-block font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">Earned</div></div>
+                <div class="reveal delay-300 card rounded-2xl p-6 text-center"><div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background: rgba(219,39,119,0.06); border: 1px solid rgba(219,39,119,0.12);"><span class="iconify text-2xl" style="color: #db2777;" data-icon="mdi:creation"></span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Databricks GenAI</h4><p class="text-xs" style="color: #94a3b8;">Generative AI</p><div class="mt-3 text-[10px] px-2 py-0.5 rounded-full inline-block font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">Earned</div></div>
+                <div class="reveal delay-400 card rounded-2xl p-6 text-center" style="border-color: #fde68a;"><div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background: #fffbeb; border: 1px solid #fde68a;"><span class="iconify text-2xl" style="color: #d97706;" data-icon="mdi:progress-check"></span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">CompTIA A+ / Sec+</h4><p class="text-xs" style="color: #94a3b8;">Currently Pursuing</p><div class="mt-3 text-[10px] px-2 py-0.5 rounded-full inline-block font-medium" style="background: #fffbeb; border: 1px solid #fde68a; color: #d97706;">In Progress</div></div>
+            </div>
+            <div class="reveal mt-8 card-flat rounded-2xl p-6 flex items-center gap-4"><div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(22,101,52,0.08); border: 1px solid rgba(22,101,52,0.12);"><span class="iconify text-2xl" style="color: #166534;" data-icon="mdi:school"></span></div><div><h4 class="text-sm font-semibold" style="color: #1e293b;">New York State Teacher Certification — Technology (Grades 7-12)</h4><p class="text-xs mt-1" style="color: #94a3b8;">Certified to teach technology education in New York State public schools</p></div></div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-24 px-6 section-alt">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16"><span class="reveal tag mb-4 inline-block">Career</span><h2 class="reveal delay-100 gradient-title text-3xl md:text-4xl font-semibold tracking-tight mb-4">Professional Experience</h2></div>
+            <div class="relative">
+                <div class="absolute left-6 md:left-8 top-0 bottom-0 timeline-line"></div>
+                <div class="reveal relative flex gap-8 mb-10"><div class="flex-shrink-0 w-12 md:w-16 flex justify-center pt-1"><div class="timeline-dot"></div></div><div class="card-flat rounded-xl p-6 flex-1"><div class="flex items-center gap-3 mb-2 flex-wrap"><span class="text-xs font-semibold" style="color: #166534;">July 2026 – Forward</span><span class="text-[10px] px-2 py-0.5 rounded-full font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">Upcoming</span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Adjunct Instructor — Cybersecurity (Digital Forensics)</h4><p class="text-xs mb-2" style="color: #166534;">College of Westchester, NY</p><p class="text-xs" style="color: #94a3b8;">Teaching digital forensics with hands-on lab experiences and certification-aligned curriculum.</p></div></div>
+                <div class="reveal delay-100 relative flex gap-8 mb-10"><div class="flex-shrink-0 w-12 md:w-16 flex justify-center pt-1"><div class="timeline-dot"></div></div><div class="card-flat rounded-xl p-6 flex-1"><div class="flex items-center gap-3 mb-2"><span class="text-xs font-semibold" style="color: #166534;">Aug 2025 – Present</span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">CTE Technology Teacher — IT, Networking & Cybersecurity</h4><p class="text-xs mb-2" style="color: #1e3a5f;">Mount Vernon High School, NY (Grades 7-12)</p><p class="text-xs" style="color: #94a3b8;">Cisco Networking Academy instructor with Packet Tracer simulation labs. Project-based learning in network design, configuration, and troubleshooting.</p></div></div>
+                <div class="reveal delay-200 relative flex gap-8 mb-10"><div class="flex-shrink-0 w-12 md:w-16 flex justify-center pt-1"><div class="timeline-dot"></div></div><div class="card-flat rounded-xl p-6 flex-1"><div class="flex items-center gap-3 mb-2 flex-wrap"><span class="text-xs font-semibold" style="color: #166534;">2025</span><span class="text-[10px] px-2 py-0.5 rounded-full font-medium" style="background: #fef2f2; border: 1px solid #fecaca; color: #dc2626;">FT</span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Program Manager — Housing Safety Initiatives</h4><p class="text-xs mb-2" style="color: #d97706;">BNHS, Bronx, NY</p><p class="text-xs" style="color: #94a3b8;">Strategic lead for HUD assessment lifecycle, 100% regulatory compliance. Data-driven safety evaluations influencing local housing policy.</p></div></div>
+                <div class="reveal delay-200 relative flex gap-8 mb-10"><div class="flex-shrink-0 w-12 md:w-16 flex justify-center pt-1"><div class="timeline-dot"></div></div><div class="card-flat rounded-xl p-6 flex-1"><div class="flex items-center gap-3 mb-2"><span class="text-xs font-semibold" style="color: #166534;">2020 – 2025</span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Adjunct Professor, Senior TA, Program Specialist</h4><p class="text-xs mb-2" style="color: #7c3aed;">Westchester Community College, Valhalla, NY</p><p class="text-xs" style="color: #94a3b8;">CompTIA Tech+ instruction, Active Directory, ServiceNow, EC-Council proctoring, AI Fundamentals workshops, Project Transition coordination.</p></div></div>
+                <div class="reveal delay-300 relative flex gap-8 mb-10"><div class="flex-shrink-0 w-12 md:w-16 flex justify-center pt-1"><div class="timeline-dot"></div></div><div class="card-flat rounded-xl p-6 flex-1"><div class="flex items-center gap-3 mb-2"><span class="text-xs font-semibold" style="color: #166534;">2024 – 2026</span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Web Designer</h4><p class="text-xs mb-2" style="color: #1e3a5f;">Southern New Hampshire University (Remote)</p><p class="text-xs" style="color: #94a3b8;">User-centered web interfaces with HTML, CSS, JavaScript. WCAG compliance, SEO, ed-tech integration.</p></div></div>
+                <div class="reveal delay-300 relative flex gap-8 mb-10"><div class="flex-shrink-0 w-12 md:w-16 flex justify-center pt-1"><div class="timeline-dot"></div></div><div class="card-flat rounded-xl p-6 flex-1"><div class="flex items-center gap-3 mb-2"><span class="text-xs font-semibold" style="color: #166534;">2023 – 2025</span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">IT Consultant</h4><p class="text-xs mb-2" style="color: #ea580c;">Tektools Inc., Blauvelt, NY</p><p class="text-xs" style="color: #94a3b8;">System optimization, security enhancement, strategic IT planning, desktop support, client training.</p></div></div>
+                <div class="reveal delay-400 relative flex gap-8 mb-10"><div class="flex-shrink-0 w-12 md:w-16 flex justify-center pt-1"><div class="timeline-dot"></div></div><div class="card-flat rounded-xl p-6 flex-1"><div class="flex items-center gap-3 mb-2"><span class="text-xs font-semibold" style="color: #166534;">2024 – 2025</span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Math & Science Tutor</h4><p class="text-xs mb-2" style="color: #db2777;">SNHU / Learn to be Platform (Remote) — 120 Hours</p><p class="text-xs" style="color: #94a3b8;">Remote tutoring via Zoom, STEM problem-solving, student confidence building.</p></div></div>
+                <div class="reveal delay-500 relative flex gap-8"><div class="flex-shrink-0 w-12 md:w-16 flex justify-center pt-1"><div class="timeline-dot"></div></div><div class="card-flat rounded-xl p-6 flex-1"><div class="flex items-center gap-3 mb-2"><span class="text-xs font-semibold" style="color: #166534;">2021 – 2024</span></div><h4 class="text-sm font-semibold mb-1" style="color: #1e293b;">Data Migration Specialist</h4><p class="text-xs mb-2" style="color: #166534;">The Hoover Institution, Stanford University (Remote)</p><p class="text-xs" style="color: #94a3b8;">Data migration for Henry Kissinger biography under Niall Ferguson. Archival research in Spanish and Portuguese.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16"><span class="reveal tag mb-4 inline-block">Education</span><h2 class="reveal delay-100 gradient-title text-3xl md:text-4xl font-semibold tracking-tight mb-4">Academic Credentials</h2></div>
+            <div class="space-y-6">
+                <div class="reveal card rounded-2xl p-8 relative overflow-hidden" style="border-color: #fde68a;"><div class="absolute top-0 right-0 px-4 py-2 text-xs font-semibold rounded-bl-xl" style="background: linear-gradient(135deg, #166534, #22c55e); color: white;">IN PROGRESS</div><div class="flex items-start gap-5"><div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: #fffbeb; border: 1px solid #fde68a;"><span class="iconify text-2xl" style="color: #d97706;" data-icon="mdi:school-outline"></span></div><div class="flex-1"><h3 class="text-lg font-semibold mb-1" style="color: #1e293b;">PhD in Cybersecurity</h3><p class="text-sm font-medium mb-2" style="color: #d97706;">National University</p><p class="text-xs" style="color: #94a3b8;">Research focus: Artificial Intelligence and Cybersecurity intersection</p></div></div></div>
+                <div class="reveal delay-100 card rounded-2xl p-8"><div class="flex items-start gap-5"><div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(22,101,52,0.08); border: 1px solid rgba(22,101,52,0.12);"><span class="iconify text-2xl" style="color: #166534;" data-icon="mdi:medal-outline"></span></div><div class="flex-1"><h3 class="text-lg font-semibold mb-1" style="color: #1e293b;">MS — Cybersecurity, IT Management Concentration</h3><p class="text-sm font-medium mb-2" style="color: #166534;">Southern New Hampshire University — Graduated 2026</p><div class="flex flex-wrap items-center gap-2 text-xs"><span class="px-2 py-1 rounded-full font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">GPA: 3.94</span><span class="px-2 py-1 rounded-full font-medium" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a5f;">President's List</span><span class="px-2 py-1 rounded-full font-medium" style="background: #f5f3ff; border: 1px solid #ddd6fe; color: #7c3aed;">Honor Roll</span></div></div></div></div>
+                <div class="reveal delay-200 card rounded-2xl p-8"><div class="flex items-start gap-5"><div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(124,58,237,0.06); border: 1px solid rgba(124,58,237,0.12);"><span class="iconify text-2xl" style="color: #7c3aed;" data-icon="mdi:star-outline"></span></div><div class="flex-1"><h3 class="text-lg font-semibold mb-1" style="color: #1e293b;">BS — Cybersecurity, Data Analytics Concentration</h3><p class="text-sm font-medium mb-2" style="color: #7c3aed;">Southern New Hampshire University — Graduated 2024</p><div class="flex flex-wrap items-center gap-2 text-xs"><span class="px-2 py-1 rounded-full font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">GPA: 3.87</span><span class="px-2 py-1 rounded-full font-medium" style="background: #fffbeb; border: 1px solid #fde68a; color: #d97706;">Summa Cum Laude</span><span class="px-2 py-1 rounded-full font-medium" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a5f;">President's List</span></div></div></div></div>
+                <div class="reveal delay-300 card rounded-2xl p-8"><div class="flex items-start gap-5"><div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(30,58,95,0.06); border: 1px solid rgba(30,58,95,0.12);"><span class="iconify text-2xl" style="color: #1e3a5f;" data-icon="mdi:award-outline"></span></div><div class="flex-1"><h3 class="text-lg font-semibold mb-1" style="color: #1e293b;">AAS — Cybersecurity</h3><p class="text-sm font-medium mb-2" style="color: #1e3a5f;">SUNY Westchester Community College — Graduated 2022</p><div class="flex flex-wrap items-center gap-2 text-xs mb-2"><span class="px-2 py-1 rounded-full font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">GPA: 3.77</span><span class="px-2 py-1 rounded-full font-medium" style="background: #f5f3ff; border: 1px solid #ddd6fe; color: #7c3aed;">Honor Roll</span></div><div class="flex flex-wrap gap-2 mt-2"><span class="tag" style="border-color: #fde68a; background: #fffbeb; color: #d97706;">🏆 Microsoft Cybersecurity Scholarship</span><span class="tag-blue tag">🏆 PepsiCo Scholar Award</span></div></div></div></div>
+                <div class="reveal delay-400 card rounded-2xl p-8"><div class="flex items-start gap-5"><div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(13,148,136,0.06); border: 1px solid rgba(13,148,136,0.12);"><span class="iconify text-2xl" style="color: #0d9488;" data-icon="mdi:certificate-outline"></span></div><div class="flex-1"><h3 class="text-lg font-semibold mb-1" style="color: #1e293b;">Certificate — Cybersecurity</h3><p class="text-sm font-medium mb-2" style="color: #0d9488;">Westchester Community College — Graduated 2021</p><div class="flex flex-wrap items-center gap-2 text-xs mb-2"><span class="px-2 py-1 rounded-full font-medium" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">GPA: 3.17</span></div><p class="text-xs" style="color: #94a3b8;">Network security, threat detection, risk management, encryption, firewall configuration, incident response.</p></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 section-alt">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16"><span class="reveal tag mb-4 inline-block">Recognition</span><h2 class="reveal delay-100 gradient-title text-3xl md:text-4xl font-semibold tracking-tight mb-4">Honors & Memberships</h2></div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="reveal card rounded-2xl p-8 text-center"><div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style="background: #fffbeb; border: 1px solid #fde68a;"><span class="iconify text-3xl" style="color: #d97706;" data-icon="mdi:trophy-outline"></span></div><h4 class="text-sm font-semibold mb-2" style="color: #1e293b;">Microsoft Cybersecurity Scholarship</h4><p class="text-xs" style="color: #94a3b8;">Awarded by SUNY WCC for academic excellence in cybersecurity.</p></div>
+                <div class="reveal delay-100 card rounded-2xl p-8 text-center"><div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style="background: #eff6ff; border: 1px solid #bfdbfe;"><span class="iconify text-3xl" style="color: #1e3a5f;" data-icon="mdi:trophy-outline"></span></div><h4 class="text-sm font-semibold mb-2" style="color: #1e293b;">PepsiCo Scholar Award</h4><p class="text-xs" style="color: #94a3b8;">PepsiCo Scholar Cybersecurity Award at SUNY WCC.</p></div>
+                <div class="reveal delay-200 card rounded-2xl p-8 text-center"><div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style="background: #f5f3ff; border: 1px solid #ddd6fe;"><span class="iconify text-3xl" style="color: #7c3aed;" data-icon="mdi:account-group-outline"></span></div><h4 class="text-sm font-semibold mb-2" style="color: #1e293b;">NSLS Member</h4><p class="text-xs" style="color: #94a3b8;">National Society of Leadership and Success.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16"><span class="reveal tag mb-4 inline-block">Contact</span><h2 class="reveal delay-100 gradient-title text-3xl md:text-4xl font-semibold tracking-tight mb-4">Get in Touch</h2><p class="reveal delay-200 text-sm font-light max-w-xl mx-auto" style="color: #94a3b8;">For collaboration, speaking invitations, student inquiries, or professional opportunities.</p></div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-5">
+                    <div class="reveal card-flat rounded-2xl p-5 flex items-start gap-4"><div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(22,101,52,0.08);"><span class="iconify text-xl" style="color: #166534;" data-icon="mdi:email-outline"></span></div><div><h4 class="text-sm font-semibold mb-0.5" style="color: #1e293b;">Email</h4><a href="mailto:Professor.Souza2025@gmail.com" class="text-sm underline" style="color: #166534;">Professor.Souza2025@gmail.com</a><p class="text-[11px] mt-0.5" style="color: #94a3b8;">Preferred contact</p></div></div>
+                    <div class="reveal delay-100 card-flat rounded-2xl p-5 flex items-start gap-4"><div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(30,58,95,0.06);"><span class="iconify text-xl" style="color: #1e3a5f;" data-icon="mdi:phone-outline"></span></div><div><h4 class="text-sm font-semibold mb-0.5" style="color: #1e293b;">Phone</h4><a href="tel:9145131176" class="text-sm underline" style="color: #1e3a5f;">914.513.1176</a><p class="text-[11px] mt-0.5" style="color: #94a3b8;">Eastchester, NY 10709</p></div></div>
+                    <div class="reveal delay-200 card-flat rounded-2xl p-5 flex items-start gap-4"><div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(124,58,237,0.06);"><span class="iconify text-xl" style="color: #7c3aed;" data-icon="mdi:map-marker-outline"></span></div><div><h4 class="text-sm font-semibold mb-0.5" style="color: #1e293b;">Institution</h4><p class="text-sm" style="color: #64748b;">College of Westchester · White Plains, NY</p></div></div>
+                    <div class="reveal delay-300 card-flat rounded-2xl p-5 flex items-start gap-4"><div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(13,148,136,0.06);"><span class="iconify text-xl" style="color: #0d9488;" data-icon="mdi:translate"></span></div><div><h4 class="text-sm font-semibold mb-0.5" style="color: #1e293b;">Languages</h4><p class="text-sm" style="color: #64748b;">🇺🇸 English · 🇧🇷 Portuguese · 🇪🇸 Spanish</p></div></div>
+                    <div class="reveal delay-400 flex gap-3 pl-1">
+                        <a href="https://www.linkedin.com/in/juliano-de-souza" target="_blank" class="w-10 h-10 rounded-lg card-flat flex items-center justify-center hover:border-green-300 transition-all" style="color: #94a3b8;" title="LinkedIn"><span class="iconify text-lg" data-icon="mdi:linkedin"></span></a>
+                        <a href="https://meritpages.com/JulianoDeSouza" target="_blank" class="w-10 h-10 rounded-lg card-flat flex items-center justify-center hover:border-green-300 transition-all" style="color: #94a3b8;" title="Merit Pages"><span class="iconify text-lg" data-icon="mdi:star-circle-outline"></span></a>
+                        <a href="mailto:Professor.Souza2025@gmail.com" class="w-10 h-10 rounded-lg card-flat flex items-center justify-center hover:border-green-300 transition-all" style="color: #94a3b8;" title="Email"><span class="iconify text-lg" data-icon="mdi:email-outline"></span></a>
+                    </div>
+                </div>
+                <div class="reveal delay-200">
+                    <form id="contact-form" class="card rounded-2xl p-8 space-y-5">
+                        <div><label class="text-xs font-semibold block mb-2" style="color: #475569;">Full Name</label><input type="text" placeholder="Your name" class="w-full rounded-lg px-4 py-3 text-sm focus:outline-none transition-colors" required></div>
+                        <div><label class="text-xs font-semibold block mb-2" style="color: #475569;">Email Address</label><input type="email" placeholder="you@institution.edu" class="w-full rounded-lg px-4 py-3 text-sm focus:outline-none transition-colors" required></div>
+                        <div><label class="text-xs font-semibold block mb-2" style="color: #475569;">Subject</label><select class="w-full rounded-lg px-4 py-3 text-sm focus:outline-none transition-colors appearance-none" style="background-image: url('data:image/svg+xml;utf8,<svg fill=\'%2364748b\' viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/></svg>'); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px;"><option value="">Select a topic...</option><option value="collab">Research Collaboration</option><option value="student">Student Inquiry</option><option value="talk">Speaking Invitation</option><option value="forensics">Digital Forensics Course</option><option value="book">Cyber AI+ Book</option><option value="other">Other</option></select></div>
+                        <div><label class="text-xs font-semibold block mb-2" style="color: #475569;">Message</label><textarea rows="4" placeholder="Your message..." class="w-full rounded-lg px-4 py-3 text-sm focus:outline-none transition-colors resize-none" required></textarea></div>
+                        <button type="submit" class="btn-primary w-full text-xs font-semibold px-6 py-3.5 rounded-lg flex items-center justify-center gap-2"><span class="iconify" data-icon="mdi:send"></span>Send Message</button>
+                        <div id="form-success" class="hidden text-center text-sm py-2 font-medium" style="color: #166534;"><span class="iconify inline-block mr-1" data-icon="mdi:check-circle"></span>Message sent! I'll respond within 48 hours.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 px-6 bg-white divider">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3"><div class="w-5 h-5 rounded flex items-center justify-center" style="background: linear-gradient(to top right, #166534, #22c55e);"><span class="iconify text-white text-xs" data-icon="mdi:shield-lock"></span></div><span class="text-xs" style="color: #94a3b8;">© 2025 Juliano Alves de Souza. All rights reserved.</span></div>
+            <div class="flex items-center gap-6"><a href="https://meritpages.com/JulianoDeSouza" target="_blank" class="text-xs hover:underline" style="color: #94a3b8;">Merit Pages</a><a href="https://www.linkedin.com/in/juliano-de-souza" target="_blank" class="text-xs hover:underline" style="color: #94a3b8;">LinkedIn</a><span class="text-xs" style="color: #94a3b8;">College of Westchester</span></div>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let menuOpen = false;
+        mobileToggle.addEventListener('click', () => { menuOpen = !menuOpen; mobileMenu.classList.toggle('hidden', !menuOpen); mobileToggle.innerHTML = menuOpen ? '<span class="iconify text-2xl" data-icon="mdi:close"></span>' : '<span class="iconify text-2xl" data-icon="mdi:menu"></span>'; });
+        document.querySelectorAll('.mobile-link').forEach(link => { link.addEventListener('click', () => { menuOpen = false; mobileMenu.classList.add('hidden'); mobileToggle.innerHTML = '<span class="iconify text-2xl" data-icon="mdi:menu"></span>'; }); });
+        const statObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { const el = entry.target; const target = parseInt(el.dataset.target); const suffix = el.dataset.suffix || ''; let current = 0; const increment = target / 60; const timer = setInterval(() => { current += increment; if (current >= target) { current = target; clearInterval(timer); } el.textContent = Math.floor(current) + suffix; }, 25); statObserver.unobserve(el); } }); }, { threshold: 0.5 });
+        document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
+        document.getElementById('contact-form').addEventListener('submit', (e) => { e.preventDefault(); const btn = e.target.querySelector('button[type="submit"]'); btn.innerHTML = '<span class="iconify animate-spin" data-icon="mdi:loading"></span> Sending...'; btn.disabled = true; setTimeout(() => { btn.innerHTML = '<span class="iconify" data-icon="mdi:check"></span> Sent!'; btn.style.background = '#15803d'; document.getElementById('form-success').classList.remove('hidden'); setTimeout(() => { e.target.reset(); btn.innerHTML = '<span class="iconify" data-icon="mdi:send"></span> Send Message'; btn.disabled = false; btn.style.background = ''; document.getElementById('form-success').classList.add('hidden'); }, 4000); }, 1500); });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { e.preventDefault(); const target = document.querySelector(this.getAttribute('href')); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+    </script>
+</body>
+</html>
